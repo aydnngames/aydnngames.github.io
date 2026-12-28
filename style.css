@@ -1,5 +1,5 @@
 /* The Cliff Pilot page climbs like the game does: blue sky at the top, space at the bottom. */
-:root { --ink:#14234a; --sky:#2f86ea; --high:#1b3f9c; --space:#22103f; --paper:#fff3d6; --red:#d92f2b; }
+:root { --ink:#14234a; --sky:#2f86ea; --high:#1b3f9c; --space:#22103f; --paper:#fff; --red:#d92f2b; }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 body { margin:0; color:#fff; font:400 1.125rem/1.55 "Outfit",system-ui,sans-serif; background:#1f62bd; }
@@ -18,9 +18,9 @@ a { color:inherit; text-underline-offset:.2em; }
 .top nav a:hover { text-decoration:underline; }
 
 h1,h2 { font-weight:800; line-height:1.02; letter-spacing:-.025em; margin:0; text-wrap:balance; }
-.intro { display:grid; grid-template-columns:1fr minmax(0,370px); gap:40px; align-items:end; padding-top:clamp(28px,4vw,56px); }
+.intro { display:grid; grid-template-columns:1fr minmax(0,398px); gap:40px; align-items:end; padding-top:clamp(28px,4vw,56px); }
 .intro > div { padding-bottom:clamp(40px,6vw,84px); }
-.buddy { display:block; width:100%; }
+.buddy { display:block; width:calc(100% - 28px); }
 .eyes { fill:#09090d; transition:transform .12s ease-out; }
 h1 { font-size:clamp(2.7rem,7vw,5.6rem); color:var(--paper); }
 .intro p { max-width:44ch; margin:24px 0 0; font-size:1.25rem; }
@@ -31,8 +31,8 @@ h1 { font-size:clamp(2.7rem,7vw,5.6rem); color:var(--paper); }
 .about h1 { font-size:clamp(2.8rem,7vw,4.8rem); }
 .about p { max-width:58ch; margin:14px 0 0; }
 .about .small { font-size:1rem; }
-.get { display:inline-block; margin-top:24px; padding:14px 26px; border-radius:10px; background:var(--paper); color:var(--ink); font-weight:700; text-decoration:none; }
-.get:hover { background:#fff; }
+.get { display:inline-block; margin-top:24px; padding:14px 26px; border-radius:10px; background:#ffcb11; color:#09090d; font-weight:700; text-decoration:none; }
+.get:hover { background:#ffdc5a; }
 
 .climb { display:grid; gap:clamp(20px,4vw,48px); }
 .climb img { width:82%; border-radius:14px; }
@@ -47,13 +47,6 @@ footer::before { content:""; display:block; height:10px; background:repeating-li
 footer .wrap { display:flex; flex-wrap:wrap; gap:10px 28px; padding-block:26px; }
 footer span { margin-right:auto; }
 
-.doors { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
-.door { display:grid; grid-template-columns:128px 1fr; gap:24px; align-items:center; padding:28px; border-radius:20px; text-decoration:none; }
-.door.cp { background:#8fcbff; color:var(--ink); }
-.door.hm { background:#1d4fc0; color:#fff; }
-.door img { border-radius:22.5%; }
-.door strong { display:block; letter-spacing:-.02em; font-size:2rem; font-weight:800; line-height:1.05; margin-bottom:8px; }
-.door:hover strong { text-decoration:underline; text-decoration-thickness:3px; }
 
 .lead { margin-bottom:clamp(20px,4vw,48px); }
 .climb { padding-bottom:80px; }
@@ -68,6 +61,24 @@ footer span { margin-right:auto; }
 .doc summary { padding-block:16px; font-weight:600; cursor:pointer; }
 .answer { padding-bottom:20px; }
 
+.panel { position:relative; display:grid; grid-template-columns:43% 57%; min-height:500px; border-radius:28px; overflow:hidden; }
+.panel + .panel { margin-top:28px; }
+.panel.cp { background:#1f62bd; }
+.panel.hm { background:#123a8f; }
+.copy { align-self:center; padding:48px 12px 48px 52px; }
+.copy h2 { font-size:clamp(2.4rem,5vw,4rem); }
+.copy p { margin:18px 0 0; max-width:36ch; font-size:1.2rem; }
+.copy .go { display:flex; flex-wrap:wrap; align-items:center; gap:14px 24px; margin-top:28px; font-size:1.05rem; font-weight:600; }
+.copy .get { margin:0; }
+/* The slanted cut comes from Cliff Pilot's own artwork. */
+.art { position:absolute; inset:0 0 0 auto; width:59%; height:100%; object-fit:cover; object-position:70% 100%; clip-path:polygon(13% 0,100% 0,100% 100%,0 100%); }
+.screens { position:absolute; inset:0 0 0 auto; width:55%; }
+.screens img { position:absolute; width:min(43%,270px); border:7px solid #09090d; border-radius:34px; }
+.screens img:first-child { left:4%; top:120px; }
+.screens img:last-child { right:9%; top:48px; }
+@keyframes blink { 0%,96%,100% { transform:scaleY(1); } 98% { transform:scaleY(.08); } }
+.eyes path { transform-box:fill-box; transform-origin:center; animation:blink 6s 1s infinite; }
+
 /* Studio home: the logo's black and yellow. Colour comes from the games. */
 .home { background:#09090d; }
 .home h1 { color:#fff; }
@@ -78,10 +89,17 @@ footer span { margin-right:auto; }
 .home footer::before { display:none; }
 
 @media (max-width:800px) {
-  .doors { grid-template-columns:1fr; }
   .intro { grid-template-columns:1fr; gap:0; }
   .intro > div { padding-bottom:36px; }
   .buddy { width:min(46%,220px); margin-right:28px; justify-self:end; }
+}
+@media (max-width:800px) {
+  .panel { display:block; min-height:0; border-radius:22px; }
+  .copy { padding:32px 24px; }
+  .art { position:static; width:100%; height:auto; clip-path:polygon(0 9%,100% 0,100% 100%,0 100%); }
+  .screens { position:relative; width:100%; height:270px; }
+  .screens img:first-child { top:44px; left:6%; }
+  .screens img:last-child { top:0; right:6%; }
 }
 @media (max-width:640px) {
   .top { gap:8px 14px; }
@@ -89,12 +107,10 @@ footer span { margin-right:auto; }
   .mark { gap:8px; }
   .mark img:first-child { width:35px; height:32px; }
   .mark .word { height:18px; }
-  .door strong { font-size:1.5rem; }
-  .door { grid-template-columns:88px 1fr; gap:18px; padding:20px; }
   .phones img { width:220px; }
   .about { grid-template-columns:1fr; gap:22px; padding-block:28px 52px; }
   .icon { width:104px; }
   .climb img { width:100%; }
   footer span { width:100%; }
 }
-@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+@media (prefers-reduced-motion:reduce) { .eyes path { animation:none; } html { scroll-behavior:auto; } }

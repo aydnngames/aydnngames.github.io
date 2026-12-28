@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | AydnnGames</title>
+<meta name="description" content="Independent mobile game developer. Makers of Cliff Pilot and Harita Master.">
+<meta property="og:title" content="AydnnGames">
+<meta property="og:description" content="Independent mobile game developer. Makers of Cliff Pilot and Harita Master.">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..800&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="home">
+<header class="top wrap">
+  <a class="mark" href="/"><img src="/mark.svg" width="44" height="40" alt=""><img class="word" src="/wordmark.png" width="640" height="95" alt="AydnnGames"></a>
+  <nav><a href="/#games">Games</a><a href="/#contact">Contact</a></nav>
+</header>
+<main>
+  <section class="intro wrap">
+    <div>
+      <h1>This page flew off a cliff.</h1>
+      <p>There is nothing at this address. <a href="/">Go to the AydnnGames home page</a>.</p>
+    </div>
+    <svg class="buddy" viewBox="203 208 674 619" aria-hidden="true">
+      <path fill="#ffcb11" d="M484 208H609Q661 208 681 261L871 744C887 785 862 827 820 827H689Q654 827 635 796L555 668Q540 644 525 668L445 796Q426 827 391 827H260C218 827 193 785 209 744L399 261Q419 208 484 208Z"/>
+      <g class="eyes"><path d="M471 413C487 367 571 367 553 433L518 533C502 580 417 580 435 514Z"/><path d="M616.5 413C632.5 367 716.5 367 698.5 433L663.5 533C647.5 580 562.5 580 580.5 514Z"/></g>
+    </svg>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 AydnnGames</span>
+    <a href="/cliff-pilot/">Cliff Pilot</a>
+    <a href="/harita-master/">Harita Master</a>
+  </div>
+</footer>
+<script>
+// The logo's eyes follow the pointer.
+(() => {
+  const buddy = document.querySelector('.buddy'), eyes = buddy.querySelector('.eyes');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  addEventListener('pointermove', e => {
+    const r = buddy.getBoundingClientRect();
+    const x = e.clientX - (r.left + r.width / 2), y = e.clientY - (r.top + r.height * .43);
+    const d = Math.hypot(x, y) || 1, k = Math.min(1, d / 200);
+    eyes.style.transform = `translate(${x / d * k * 26 - 14}px, ${y / d * k * 34}px)`;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
