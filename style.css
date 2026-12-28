@@ -79,6 +79,10 @@ footer span { margin-right:auto; }
 @keyframes blink { 0%,96%,100% { transform:scaleY(1); } 98% { transform:scaleY(.08); } }
 .eyes path { transform-box:fill-box; transform-origin:center; animation:blink 6s 1s infinite; }
 
+.story { display:grid; grid-template-columns:43% 1fr; padding-top:clamp(72px,10vw,130px); }
+.story h2 { font-size:clamp(2rem,5vw,3.4rem); padding-right:24px; }
+.story p { margin:0 0 20px; max-width:58ch; font-size:1.2rem; }
+
 /* Studio home: the logo's black and yellow. Colour comes from the games. */
 .home { background:#09090d; }
 .home h1 { color:#fff; }
@@ -94,6 +98,7 @@ footer span { margin-right:auto; }
   .buddy { width:min(46%,220px); margin-right:28px; justify-self:end; }
 }
 @media (max-width:800px) {
+  .story { grid-template-columns:1fr; gap:24px; }
   .panel { display:block; min-height:0; border-radius:22px; }
   .copy { padding:32px 24px; }
   .art { position:static; width:100%; height:auto; clip-path:polygon(0 9%,100% 0,100% 100%,0 100%); }
@@ -104,6 +109,7 @@ footer span { margin-right:auto; }
 @media (max-width:640px) {
   .top { gap:8px 14px; }
   .top nav { gap:14px; font-size:1rem; }
+  .home .top nav a[href$="#games"] { display:none; }
   .mark { gap:8px; }
   .mark img:first-child { width:35px; height:32px; }
   .mark .word { height:18px; }
