@@ -11,7 +11,8 @@ a { color:inherit; text-underline-offset:.2em; }
 :focus-visible { outline:3px solid var(--paper); outline-offset:4px; border-radius:4px; }
 
 .top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 24px; padding-block:22px; }
-.mark { display:flex; align-items:center; gap:12px; font-size:1.6rem; font-weight:800; font-stretch:75%; text-decoration:none; }
+.mark { display:flex; align-items:center; gap:10px; font-size:1.6rem; font-weight:800; font-stretch:75%; text-decoration:none; }
+.mark .word { height:27px; width:auto; margin-top:3px; }
 .top nav { display:flex; gap:24px; }
 .top nav a { padding-block:10px; font-weight:600; text-decoration:none; }
 .top nav a:hover { text-decoration:underline; }
@@ -66,6 +67,11 @@ footer span { margin-right:auto; }
 
 @media (max-width:800px) { .doors { grid-template-columns:1fr; } }
 @media (max-width:640px) {
+  .top { gap:8px 14px; }
+  .top nav { gap:14px; font-size:1rem; }
+  .mark { gap:8px; }
+  .mark img:first-child { width:35px; height:32px; }
+  .mark .word { height:18px; }
   .door { grid-template-columns:88px 1fr; gap:18px; padding:20px; }
   .phones img { width:220px; }
   .about { grid-template-columns:1fr; gap:22px; padding-block:28px 52px; }
