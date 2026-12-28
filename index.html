@@ -11,7 +11,7 @@
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wdth,wght@75..100,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="home">
@@ -21,8 +21,14 @@
 </header>
 <main>
   <section class="intro wrap">
-    <h1>Crash a plane. Find a city.</h1>
-    <p>AydnnGames is an independent developer making mobile games you can pick up in seconds.</p>
+    <div>
+      <h1>Crash a plane. Find a city.</h1>
+      <p>AydnnGames is an independent developer making mobile games you can pick up in seconds.</p>
+    </div>
+    <svg class="buddy" viewBox="203 208 674 619" aria-hidden="true">
+      <path fill="#ffcb11" d="M484 208H609Q661 208 681 261L871 744C887 785 862 827 820 827H689Q654 827 635 796L555 668Q540 644 525 668L445 796Q426 827 391 827H260C218 827 193 785 209 744L399 261Q419 208 484 208Z"/>
+      <g class="eyes"><path d="M471 413C487 367 571 367 553 433L518 533C502 580 417 580 435 514Z"/><path d="M616.5 413C632.5 367 716.5 367 698.5 433L663.5 533C647.5 580 562.5 580 580.5 514Z"/></g>
+    </svg>
   </section>
   <section id="games" class="doors wrap" aria-label="Games">
     <a class="door cp" href="cliff-pilot/">
@@ -34,10 +40,10 @@
       <span><strong>Harita Master</strong> 81 ili ve dünya ülkelerini haritada bul.</span>
     </a>
   </section>
-  <section id="contact" class="contact wrap">
+  <section id="contact" class="contact"><div class="wrap">
     <h2>Found a bug, or have an idea?</h2>
     <p>Write to <a href="mailto:aydnngames@gmail.com">aydnngames@gmail.com</a>. <span lang="tr">Türkçe de yazabilirsin.</span></p>
-  </section>
+  </div></section>
 </main>
 <footer>
   <div class="wrap">
@@ -46,5 +52,18 @@
     <a href="harita-master/">Harita Master</a>
   </div>
 </footer>
+<script>
+// The logo's eyes follow the pointer.
+(() => {
+  const buddy = document.querySelector('.buddy'), eyes = buddy.querySelector('.eyes');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  addEventListener('pointermove', e => {
+    const r = buddy.getBoundingClientRect();
+    const x = e.clientX - (r.left + r.width / 2), y = e.clientY - (r.top + r.height * .43);
+    const d = Math.hypot(x, y) || 1, k = Math.min(1, d / 200);
+    eyes.style.transform = `translate(${x / d * k * 26 - 14}px, ${y / d * k * 34}px)`;
+  }, { passive: true });
+})();
+</script>
 </body>
 </html>
